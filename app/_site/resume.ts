@@ -90,6 +90,9 @@ export const EDUCATION = [
   { name: "광주소프트웨어마이스터고등학교 졸업", note: "", period: "2020.03 ~ 2023.01" },
 ];
 
+/** 병역 — 문구는 Donny 확정(2026-12-03) */
+export const MILITARY = "복무 완료";
+
 const L5 = CERTIFICATIONS.find((c) => c.code === "SW개발_L5_20V1")!;
 
 export const AWARDS = [

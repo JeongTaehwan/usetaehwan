@@ -10,6 +10,7 @@ import {
   EDUCATION,
   JOBS,
   LEAD_ROLE,
+  MILITARY,
   PROJECT_TECH,
   SIDE_PROJECTS,
   STACK,
@@ -206,6 +207,10 @@ function ResumeFirst() {
                 {e.note && <p className="text-[9pt] text-mute">{e.note}</p>}
               </li>
             ))}
+            <li className="flex items-baseline justify-between gap-3">
+              <span className="font-medium">병역</span>
+              <span className="shrink-0 text-[9pt] text-mute">{MILITARY}</span>
+            </li>
           </ul>
         </div>
         <div id={anchors.resume.awards}>
