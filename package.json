@@ -9,7 +9,8 @@
     "lint": "eslint",
     "dashboard:sync": "node scripts/dashboard-sync.mjs",
     "dashboard:setup": "node scripts/dashboard-setup.mjs",
-    "resume:pdf": "node scripts/resume-pdf.mjs"
+    "resume:pdf": "node scripts/resume-pdf.mjs",
+    "resume:pdf:en": "node scripts/resume-pdf.mjs --en"
   },
   "dependencies": {
     "clsx": "^2.1.1",
