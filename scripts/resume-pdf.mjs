@@ -1,7 +1,8 @@
 /**
  * /resume 를 A4 PDF로 출력한다 — Playwright(Chromium).
- * 실행: 서버를 띄운 뒤 `npm run resume:pdf [-- <url> <출력 경로>] [--variant=<이름>]`
+ * 실행: 서버를 띄운 뒤 `npm run resume:pdf [-- <url> <출력 경로>] [--variant=<이름>] [--en]`
  *   기본 url: http://localhost:3000/resume · 기본 출력: ./정태환_이력서_포트폴리오.pdf
+ *   --en: 영문본 — 기본 url http://localhost:3000/resume/en · 기본 출력 ./Taehwan_Jeong_Resume_Portfolio.pdf (variant 와 함께 쓸 수 없다)
  *   --variant: scripts/resume-variants.mts(로컬 전용, git 제외) 의 지원처별 버전 — 출력 직전에 DOM 에서 부제·소개·경력 순서(일부 생략 가능)·대표 링크만 바꾼다.
  *     기본 출력은 ./정태환_이력서_<회사>.pdf. 없으면 페이지를 그대로 찍는다.
  * 출력 전에 쪽마다 넘친 글자가 없는지 DOM으로 확인하고, 하나라도 넘치면 실패한다.
@@ -12,7 +13,12 @@ import path from "node:path";
 
 const args = process.argv.slice(2);
 const variantName = args.find((a) => a.startsWith("--variant="))?.slice("--variant=".length);
-const [urlArg, outArg] = args.filter((a) => !a.startsWith("--variant="));
+const english = args.includes("--en");
+const [urlArg, outArg] = args.filter((a) => !a.startsWith("--variant=") && a !== "--en");
+if (english && variantName !== undefined) {
+  console.error("--en 과 --variant 는 함께 쓸 수 없습니다 (회사별 버전은 한글본 전용)");
+  process.exit(1);
+}
 // 지원처 이름이 담긴 파일이라 저장소에 올리지 않는다 — --variant 를 줄 때만 읽는다.
 const VARIANTS = variantName === undefined ? {} : (await import("./resume-variants.mts")).VARIANTS;
 const variant = variantName === undefined ? undefined : VARIANTS[variantName];
@@ -21,8 +27,11 @@ if (variantName !== undefined && !variant) {
   process.exit(1);
 }
 
-const url = urlArg ?? "http://localhost:3000/resume";
-const out = path.resolve(outArg ?? (variant ? `정태환_이력서_${variant.company}.pdf` : "정태환_이력서_포트폴리오.pdf"));
+const url = urlArg ?? (english ? "http://localhost:3000/resume/en" : "http://localhost:3000/resume");
+const out = path.resolve(
+  outArg ??
+    (variant ? `정태환_이력서_${variant.company}.pdf` : english ? "Taehwan_Jeong_Resume_Portfolio.pdf" : "정태환_이력서_포트폴리오.pdf"),
+);
 
 const browser = await chromium.launch();
 try {

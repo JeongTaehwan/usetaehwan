@@ -165,7 +165,7 @@ export function AskPanel() {
     if (window.matchMedia("(max-width: 1535px)").matches) setOpen(false);
   }
 
-  if (pathname === "/resume") return null;
+  if (pathname === "/resume" || pathname.startsWith("/resume/")) return null;
   const closed = remaining === 0;
 
   return (
