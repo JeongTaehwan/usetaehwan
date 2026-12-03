@@ -110,6 +110,9 @@ export const EDUCATION: Entry[] = byNewest<Entry>([
   { name: "광주소프트웨어마이스터고등학교 졸업", note: null, period: "2020.03 ~ 2023.01" },
 ], (e) => e.period);
 
+/** 병역 */
+export const MILITARY = "복무 완료";
+
 const L5 = CERTIFICATIONS.find((c) => c.code === "SW개발_L5_20V1")!;
 
 export const AWARDS: Entry[] = byNewest<Entry>([
@@ -264,6 +267,8 @@ export type ResumeContent = {
   lead: { title: string; period: string; lines: string[] };
   jobs: Job[];
   education: Entry[];
+  /** 학력 목록 끝 한 줄 — 국문본만 (영문본은 넣지 않는다) */
+  military?: { label: string; value: string };
   awards: Entry[];
   sideProjects: SideProject[];
   projectTech: { name: string; stack: string; ai?: string }[];
@@ -306,6 +311,7 @@ export const RESUME_KO: ResumeContent = {
   lead: LEAD_ROLE,
   jobs: JOBS,
   education: EDUCATION,
+  military: { label: "병역", value: MILITARY },
   awards: AWARDS,
   sideProjects: SIDE_PROJECTS,
   projectTech: PROJECT_TECH,

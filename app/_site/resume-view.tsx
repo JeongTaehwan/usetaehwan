@@ -181,6 +181,12 @@ function ResumeFirst({ r, total }: { r: ResumeContent; total: number }) {
                 {e.note && <p className="text-[9pt] text-mute">{e.note}</p>}
               </li>
             ))}
+            {r.military && (
+              <li className="flex items-baseline justify-between gap-3">
+                <span className="font-medium">{r.military.label}</span>
+                <span className="shrink-0 text-[9pt] text-mute">{r.military.value}</span>
+              </li>
+            )}
           </ul>
         </div>
         <div id={anchors.resume.awards}>
