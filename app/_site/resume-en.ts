@@ -195,7 +195,7 @@ export const RESUME_EN: ResumeContent = {
   },
   contacts: CONTACTS,
   summary: [
-    "Hi, I'm Taehwan Jeong, a developer who has been a frontend lead since July 2023.",
+    "Hi, I'm Taehwan Jeong, a developer who has been the commerce admin frontend lead since July 2023.",
     "Frontend is my main area, but I build what sits behind the screen to know why it works, not just that it works.",
     "These days I spend more time deciding what to build and checking the results than writing code — knowing it was built right matters as much as building it fast.",
   ].join(" "),
@@ -211,14 +211,14 @@ export const RESUME_EN: ResumeContent = {
     role: "Development Group · Senior Engineer",
     period: `2022.11 ~ present (${CAREER_LENGTH_EN})`,
     about:
-      "Frontend lead (2023.07~) of a Japan-market commerce platform (brand admin · web app · payments): 2 brands · 4 markets · 5 languages on one codebase. The new web app is used by about 94% of active users.",
+      "On a Japan-market commerce platform (brand admin · web app · payments): commerce admin frontend lead since 2023.07, developer on the web app and checkout. 2 brands · 4 markets · 5 languages on one codebase. The new web app is used by about 94% of active users.",
   },
   lead: {
     title: "Lead role",
     period: "2023.07 –",
     lines: [
       "Onboarding, work assignment and code review for the 2 developers (frontend · backend) who joined later, plus technical decisions;",
-      "scope grew from the admin to the new web app and checkout.",
+      "the lead role covers the commerce admin; on the new web app and checkout I contribute as a developer.",
     ],
   },
   jobs: JOBS_EN,
