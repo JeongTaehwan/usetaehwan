@@ -32,7 +32,7 @@ export function byNewest<T>(items: readonly T[], date: (item: T) => string): T[]
 }
 
 /** 리드 경력을 맨 앞에 — 홈 소개(intro.ts)의 첫 인사를 이 문장으로 바꾼다 (experience.ts CAREER_INTRO · LEAD_ROLE 에 있는 사실만) */
-const LEAD_GREETING = "안녕하세요. 2023년 7월부터 프론트엔드 리드를 맡고 있는 개발자 정태환입니다.";
+const LEAD_GREETING = "안녕하세요. 2023년 7월부터 커머스 어드민 프론트엔드 리드를 맡고 있는 개발자 정태환입니다.";
 
 /** 상단 소개 — 리드 인사 + 홈 소개 나머지를 한 문단으로 잇는다 */
 export const SUMMARY = [LEAD_GREETING, ...INTRO.slice(1)].join(" ");
