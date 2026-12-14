@@ -327,6 +327,79 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "rebar",
+    palette: {
+      label: "Steel & work light",
+      swatches: [
+        { name: "bg", value: "#0E0F12" },
+        { name: "surface", value: "#1B1D21" },
+        { name: "fg", value: "#E4E4E2" },
+        { name: "brand", value: "#F2A93B" },
+        { name: "muted", value: "#8FB3D9" },
+      ],
+    },
+    name: "Rebar · 뇌 연구소",
+    year: "2026.12 – 현재",
+    summary:
+      "맥미니에서 도는 Slack 봇 팀(뇌 연구소, brain-lab)에게 개인 프로젝트 일을 맡기고, 봇이 기다리는 승인과 진행 확인을 회사에서 폰으로 처리하는 PWA. Rebar 앱 ↔ team-card-board API ↔ 맥미니 봇들의 세 주체로 나눴고, 맥미니로 들어오는 연결은 하나도 없습니다.",
+    hook: "회사에 있는 동안 봇이 내 승인을 기다리며 멈추지 않도록, 승인 요청을 Slack 스레드 대신 폰의 승인 카드와 푸시로 받게 했습니다.",
+    ai: "Claude Code(봇들이 저장소 작업·스스로 고치기를 맡음) · Claude API(봇 대화)",
+    tags: ["Expo", "Next.js", "Claude Code"],
+    cases: [
+      {
+        title: "맥미니는 밖에서 열지 않는다",
+        problem:
+          "봇들은 집의 맥미니에서 돌고, 폰은 회사 밖 네트워크에 있습니다. 폰에서 봇에게 말을 걸려면 어딘가에서 두 쪽이 만나야 했습니다.",
+        diagnosis:
+          "맥미니에 포트를 열거나 터널·웹훅을 받으면 집 장비가 인터넷에 노출됩니다. GitHub 같은 자격 증명도 맥미니에만 두고 싶었습니다.",
+        solution:
+          "기존 team-card-board(Next.js · Postgres)에 Rebar용 API와 테이블을 더해 만나는 자리로 삼았습니다. 앱은 API에만 쓰고, 맥미니의 워커는 밖으로 나가는 DB 연결로 그 테이블을 폴링합니다. 워커 DB 역할은 새 테이블에만 권한을 줘 기존 보드 카드는 건드리지 못하게 했습니다.",
+      },
+      {
+        title: "두 기기에서 눌러도 머지는 한 번",
+        problem:
+          "같은 승인 요청이 채팅 안 카드와 승인 탭에 함께 보이고, 폰과 노트북에서 동시에 열 수도 있습니다. 워커도 둘 이상 뜰 수 있습니다.",
+        diagnosis:
+          "결정과 실행이 \"읽고 나서 쓰기\"로 이뤄지면 두 번 승인되거나 같은 PR을 두 번 머지할 수 있었습니다.",
+        solution:
+          "승인 요청은 행 하나로 두고, 결정은 대기·보류 상태일 때만 바뀌는 조건부 UPDATE로 처리해 0행이면 \"이미 처리됨\"을 보여 줍니다. 워커는 승인된 행만 claim_id와 함께 가져가 실행하고, 머지는 요청 당시의 커밋 SHA로 squash해 그새 브랜치가 바뀌었으면 머지하지 않습니다. 실행 중 멈춘 요청은 다시 실행하지 않고 실패로 남깁니다.",
+      },
+      {
+        title: "접속 키는 처음 한 번, 그다음은 Face ID",
+        problem: "혼자 쓰는 앱이라 로그인은 접속 키 하나였는데, 폰에서 긴 키를 매번 넣기 어려웠습니다.",
+        diagnosis: "키가 전부인 구조라 입력이 귀찮다고 키를 짧게 하거나 세션을 무기한으로 둘 수는 없었습니다.",
+        solution:
+          "접속 키는 기기를 처음 등록할 때만 쓰고, 그다음은 패스키(WebAuthn, 사용자 확인 필수)로 Face ID 한 번에 들어가게 했습니다. 서버 검증은 새 의존성 없이 node:crypto로 하고, 실패는 접속 키 실패와 같은 IP 잠금 창에 셉니다. 등록한 기기를 지우면 그 기기의 세션도 함께 끊깁니다.",
+      },
+    ],
+    detail: {
+      tagline: "봇 팀에게 맡기고, 승인은 폰으로 — 뇌 연구소 멀티에이전트 구조",
+      role: "기획 · 풀스택 개발 (개인)",
+      period: "2026.12 – 현재",
+      overview:
+        "뇌 연구소(brain-lab)는 맥미니에서 도는 Slack 봇 팀입니다. 비서 봇이 전체를 챙기고, 채널마다 한 봇이 전담하거나 여러 봇이 한 팀으로 붙어 일합니다. 봇에게 맡긴 일은 승인이 필요할 때 멈추는데, 회사에 있는 동안에는 Slack 스레드 속 요청을 놓치기 쉬웠습니다. Rebar는 그 승인과 진행 확인을 폰에서 처리하려고 만든 Expo web PWA로, 홈 화면에 설치하고 웹 푸시를 받습니다. 구조는 Rebar 앱(Vercel 정적 배포) ↔ team-card-board API(Next.js · Postgres) ↔ 맥미니 brain-lab 봇들이고, Slack은 봇들의 작업실로 남깁니다. 비용 0원을 조건으로 새 DB나 유료 서비스 없이 만들었습니다.",
+      highlights: [
+        {
+          title: "구조 — 앱 · 보드 API · 맥미니",
+          body: "Rebar 앱은 DB에 직접 붙지 않고 team-card-board의 Rebar 전용 API만 부릅니다. 테이블과 마이그레이션은 team-card-board가 소유하고, 맥미니 워커는 밖으로 나가는 DB 연결로 메시지·승인 테이블을 폴링해 답과 승인 요청을 넣습니다. 최근 15분 안에 앱 활동이 있으면 5초, 없으면 15분 간격으로 폴링해 무료 DB 한도를 아낍니다.",
+        },
+        {
+          title: "팀 파이프라인",
+          body: "채널마다 담당이 정해져 있어, 여러 봇이 한 팀으로 붙거나 한 봇이 전담합니다. 저장소 작업은 준비 → 고치기 → 검사 → PR → 리뷰 단계를 Slack에 알리며 진행하고, 재시작으로 끊긴 작업은 다시 이어서 합니다.",
+        },
+        {
+          title: "보드 자율 진행",
+          body: "봇이 정기 작업으로 보드(9–23시 30분마다)와 이슈(매시 15분)를 확인해, 사람이 다시 시키지 않아도 남은 카드를 이어 갑니다. Rebar 보드 탭은 그 카드들을 In Progress · In Review · Done 열로 보여 줍니다.",
+        },
+        {
+          title: "승인 카드 · 푸시 · Face ID",
+          body: "MERGE · DEPLOY · QUESTION 승인 요청이 채팅 안 카드와 승인 탭에 같은 행으로 뜨고, 새 요청과 새 답은 웹 푸시로 알립니다. 푸시 본문에는 메시지 내용을 넣지 않습니다. 로그인은 처음 한 번 접속 키, 그다음부터는 패스키로 Face ID 한 번입니다.",
+        },
+      ],
+      stack: ["Expo (web · PWA)", "TypeScript", "Next.js", "PostgreSQL", "Web Push", "WebAuthn (패스키)", "Vercel", "Slack", "Claude Code"],
+    },
+  },
+  {
     slug: "orbit",
     palette: {
       label: "Deep space",
