@@ -1,10 +1,56 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PROJECTS, getProject } from "../../../_data/projects";
+import { PROJECTS, getProject, type ProjectDiagram } from "../../../_data/projects";
 import { anchors } from "../../../_site/anchors";
-import { ButtonLink, DefList, DocBar, DocHeader, DocHeading, DocShell, Pills, PrevNext, ProjectMark, Prose } from "../../../_site/ui";
+import { ButtonLink, DefList, DocBar, DocHeader, DocHeading, DocShell, Pills, PrevNext, ProjectMark, Prose, no2 } from "../../../_site/ui";
 
 type Params = { slug: string };
+
+/** 구성도 — 주체 카드를 위에서 아래로 잇고(사이에 연결 설명), 아래에 대표 흐름을 단계로 */
+function Diagram({ diagram }: { diagram: ProjectDiagram }) {
+  return (
+    <figure className="rounded-xl border border-line bg-card p-5 sm:p-6">
+      <ol aria-label="구성">
+        {diagram.nodes.map((node, n) => (
+          <li key={node.name}>
+            {n > 0 && (
+              <div className={`flex items-stretch gap-3 pl-5 ${node.linkFromPrev ? "py-1" : "h-6"}`}>
+                <span aria-hidden className="flex w-3 shrink-0 flex-col items-center text-line-2">
+                  <span className="w-px flex-1 bg-line-2" />
+                  <svg viewBox="0 0 12 8" className="h-2 w-3" fill="currentColor">
+                    <path d="M0 0h12L6 8z" />
+                  </svg>
+                </span>
+                {node.linkFromPrev && <p className="py-2 text-[13px] leading-[1.6] text-mute">{node.linkFromPrev}</p>}
+              </div>
+            )}
+            <div className="rounded-lg border border-line-2 p-4">
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <span className="font-mono text-[12.5px] text-accent">{no2(n)}</span>
+                <h3 className="text-[15.5px] font-bold">{node.name}</h3>
+                <span className="font-mono text-[12.5px] text-mute">{node.where}</span>
+              </div>
+              <Pills items={node.items} className="mt-3" />
+            </div>
+          </li>
+        ))}
+      </ol>
+      {diagram.flow && (
+        <figcaption className="mt-6 border-t border-line pt-5">
+          <p className="text-[15px] font-bold">흐름 · {diagram.flow.title}</p>
+          <ol className="mt-3 flex flex-col gap-2.5">
+            {diagram.flow.steps.map((s, n) => (
+              <li key={s} className="flex gap-3 text-[14.5px] leading-[1.7] text-ink-2">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-[12px] text-accent">{n + 1}</span>
+                <span className="pt-px">{s}</span>
+              </li>
+            ))}
+          </ol>
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 const WITH_DETAIL = PROJECTS.filter((p) => p.detail);
 
@@ -68,6 +114,13 @@ export default async function ProjectDetail({ params }: { params: Promise<Params
 
       <DocHeading id={anchors.project.overview}>개요</DocHeading>
       <Prose>{detail.overview}</Prose>
+
+      {detail.diagram && (
+        <>
+          <DocHeading id={anchors.project.diagram}>구성도</DocHeading>
+          <Diagram diagram={detail.diagram} />
+        </>
+      )}
 
       {project.cases && (
         <>

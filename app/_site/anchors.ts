@@ -16,6 +16,7 @@ export const anchors = {
   },
   project: {
     overview: "overview",
+    diagram: "diagram",
     case: (i: number) => `case-${i + 1}`,
     feature: (i: number) => `feature-${i + 1}`,
   },
