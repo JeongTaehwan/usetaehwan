@@ -18,10 +18,8 @@ export type ProjectPalette = {
 
 /** 상세 「구성도」 — 주체를 위에서 아래로 잇고, 대표 흐름 하나를 단계로 보인다 */
 export type ProjectDiagram = {
-  /** 주체 — 순서대로. where는 어디서 무엇으로 도는지 한 줄 */
-  nodes: { name: string; where: string; items: string[] }[];
-  /** 이웃한 두 주체 사이 연결 설명 — nodes.length - 1개, i번째는 nodes[i] → nodes[i + 1] */
-  links: string[];
+  /** 주체 — 순서대로. where는 어디서 무엇으로 도는지 한 줄, linkFromPrev는 바로 위 주체 → 이 주체 연결 설명 */
+  nodes: { name: string; where: string; items: string[]; linkFromPrev?: string }[];
   flow?: { title: string; steps: string[] };
 };
 
@@ -410,14 +408,24 @@ export const PROJECTS: Project[] = [
       diagram: {
         nodes: [
           { name: "Rebar 앱", where: "폰 · Expo web PWA · Vercel 정적 배포", items: ["채팅", "승인 탭", "보드 탭", "웹 푸시", "패스키 로그인"] },
-          { name: "보드 API", where: "team-card-board · Next.js · Postgres", items: ["Rebar 전용 API", "메시지·승인 테이블과 마이그레이션 소유"] },
-          { name: "맥미니 brain-lab", where: "집 맥미니 · Slack 봇 팀 · 워커", items: ["비서 봇", "채널별 전담 봇 · 팀 봇", "정기 작업으로 보드·이슈 확인"] },
-          { name: "팀 파이프라인", where: "저장소 작업 · Claude Code", items: ["준비 → 고치기 → 검사 → PR → 리뷰", "재시작으로 끊기면 이어서"] },
-        ],
-        links: [
-          "앱은 보드 API만 부른다 — DB에 직접 붙지 않음",
-          "워커가 밖으로 나가는 DB 연결로 폴링 — 맥미니로 들어오는 연결 없음 (앱 활동 있으면 5초, 없으면 15분)",
-          "봇이 저장소 일을 맡아 단계마다 Slack에 알림",
+          {
+            name: "보드 API",
+            where: "team-card-board · Next.js · Postgres",
+            items: ["Rebar 전용 API", "메시지·승인 테이블과 마이그레이션 소유"],
+            linkFromPrev: "앱은 보드 API만 부른다 — DB에 직접 붙지 않음",
+          },
+          {
+            name: "맥미니 brain-lab",
+            where: "집 맥미니 · Slack 봇 팀 · 워커",
+            items: ["비서 봇", "채널별 전담 봇 · 팀 봇", "정기 작업으로 보드·이슈 확인"],
+            linkFromPrev: "워커가 밖으로 나가는 DB 연결로 폴링 — 맥미니로 들어오는 연결 없음 (앱 활동 있으면 5초, 없으면 15분)",
+          },
+          {
+            name: "팀 파이프라인",
+            where: "저장소 작업 · Claude Code",
+            items: ["준비 → 고치기 → 검사 → PR → 리뷰", "재시작으로 끊기면 이어서"],
+            linkFromPrev: "봇이 저장소 일을 맡아 단계마다 Slack에 알림",
+          },
         ],
         flow: {
           title: "승인 카드 · 푸시",

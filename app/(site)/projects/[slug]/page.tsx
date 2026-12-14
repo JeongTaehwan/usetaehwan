@@ -14,14 +14,14 @@ function Diagram({ diagram }: { diagram: ProjectDiagram }) {
         {diagram.nodes.map((node, n) => (
           <li key={node.name}>
             {n > 0 && (
-              <div className="flex items-stretch gap-3 py-1 pl-5">
+              <div className={`flex items-stretch gap-3 pl-5 ${node.linkFromPrev ? "py-1" : "h-6"}`}>
                 <span aria-hidden className="flex w-3 shrink-0 flex-col items-center text-line-2">
                   <span className="w-px flex-1 bg-line-2" />
                   <svg viewBox="0 0 12 8" className="h-2 w-3" fill="currentColor">
                     <path d="M0 0h12L6 8z" />
                   </svg>
                 </span>
-                <p className="py-2 text-[13px] leading-[1.6] text-mute">{diagram.links[n - 1]}</p>
+                {node.linkFromPrev && <p className="py-2 text-[13px] leading-[1.6] text-mute">{node.linkFromPrev}</p>}
               </div>
             )}
             <div className="rounded-lg border border-line-2 p-4">
@@ -117,7 +117,7 @@ export default async function ProjectDetail({ params }: { params: Promise<Params
 
       {detail.diagram && (
         <>
-          <DocHeading>구성도</DocHeading>
+          <DocHeading id={anchors.project.diagram}>구성도</DocHeading>
           <Diagram diagram={detail.diagram} />
         </>
       )}
