@@ -16,6 +16,15 @@ export type ProjectPalette = {
   swatches: { name: string; value: string }[];
 };
 
+/** 상세 「구성도」 — 주체를 위에서 아래로 잇고, 대표 흐름 하나를 단계로 보인다 */
+export type ProjectDiagram = {
+  /** 주체 — 순서대로. where는 어디서 무엇으로 도는지 한 줄 */
+  nodes: { name: string; where: string; items: string[] }[];
+  /** 이웃한 두 주체 사이 연결 설명 — nodes.length - 1개, i번째는 nodes[i] → nodes[i + 1] */
+  links: string[];
+  flow?: { title: string; steps: string[] };
+};
+
 export type Project = {
   slug: string;
   palette: ProjectPalette;
@@ -43,6 +52,7 @@ export type Project = {
     highlights: { title: string; body: string }[];
     stack: string[];
     links?: ProjectLink[];
+    diagram?: ProjectDiagram;
   };
 };
 
@@ -397,6 +407,29 @@ export const PROJECTS: Project[] = [
         },
       ],
       stack: ["Expo (web · PWA)", "TypeScript", "Next.js", "PostgreSQL", "Web Push", "WebAuthn (패스키)", "Vercel", "Slack", "Claude Code"],
+      diagram: {
+        nodes: [
+          { name: "Rebar 앱", where: "폰 · Expo web PWA · Vercel 정적 배포", items: ["채팅", "승인 탭", "보드 탭", "웹 푸시", "패스키 로그인"] },
+          { name: "보드 API", where: "team-card-board · Next.js · Postgres", items: ["Rebar 전용 API", "메시지·승인 테이블과 마이그레이션 소유"] },
+          { name: "맥미니 brain-lab", where: "집 맥미니 · Slack 봇 팀 · 워커", items: ["비서 봇", "채널별 전담 봇 · 팀 봇", "정기 작업으로 보드·이슈 확인"] },
+          { name: "팀 파이프라인", where: "저장소 작업 · Claude Code", items: ["준비 → 고치기 → 검사 → PR → 리뷰", "재시작으로 끊기면 이어서"] },
+        ],
+        links: [
+          "앱은 보드 API만 부른다 — DB에 직접 붙지 않음",
+          "워커가 밖으로 나가는 DB 연결로 폴링 — 맥미니로 들어오는 연결 없음 (앱 활동 있으면 5초, 없으면 15분)",
+          "봇이 저장소 일을 맡아 단계마다 Slack에 알림",
+        ],
+        flow: {
+          title: "승인 카드 · 푸시",
+          steps: [
+            "워커가 MERGE · DEPLOY · QUESTION 승인 요청을 행 하나로 넣는다",
+            "웹 푸시로 알린다 — 본문에 메시지 내용은 넣지 않음",
+            "같은 행이 채팅 안 카드와 승인 탭에 함께 뜬다",
+            "Face ID(패스키)로 들어가 결정 — 대기·보류일 때만 바뀌는 조건부 UPDATE라 한 번만 반영",
+            "워커가 승인된 행만 가져가 실행 — 머지는 요청 당시 커밋 SHA로 squash",
+          ],
+        },
+      },
     },
   },
   {
@@ -717,7 +750,7 @@ export const PROJECTS: Project[] = [
 ];
 
 /** 홈에서 카드로 보이는 대표 프로젝트 — 이 순서대로. 나머지는 PROJECTS 순서대로 「그 외 프로젝트」에 접힌다 */
-export const FEATURED = ["ask", "usetaehwan-ui", "gak", "oneureodi"];
+export const FEATURED = ["ask", "usetaehwan-ui", "gak", "oneureodi", "rebar"];
 
 export function getProject(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);
