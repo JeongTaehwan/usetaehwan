@@ -417,14 +417,14 @@ export const PROJECTS: Project[] = [
           {
             name: "맥미니 brain-lab",
             where: "집 맥미니 · Slack 봇 팀 · 워커",
-            items: ["비서 봇", "채널별 전담 봇 · 팀 봇", "정기 작업으로 보드·이슈 확인"],
+            items: [
+              "비서 봇",
+              "채널별 전담 봇 · 팀 봇",
+              "정기 작업으로 보드·이슈 확인",
+              "팀 파이프라인(Claude Code): 준비 → 고치기 → 검사 → PR → 리뷰",
+              "재시작으로 끊기면 이어서",
+            ],
             linkFromPrev: "워커가 밖으로 나가는 DB 연결로 폴링 — 맥미니로 들어오는 연결 없음 (앱 활동 있으면 5초, 없으면 15분)",
-          },
-          {
-            name: "팀 파이프라인",
-            where: "저장소 작업 · Claude Code",
-            items: ["준비 → 고치기 → 검사 → PR → 리뷰", "재시작으로 끊기면 이어서"],
-            linkFromPrev: "봇이 저장소 일을 맡아 단계마다 Slack에 알림",
           },
         ],
         flow: {
