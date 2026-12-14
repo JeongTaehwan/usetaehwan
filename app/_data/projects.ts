@@ -758,7 +758,7 @@ export const PROJECTS: Project[] = [
 ];
 
 /** 홈에서 카드로 보이는 대표 프로젝트 — 이 순서대로. 나머지는 PROJECTS 순서대로 「그 외 프로젝트」에 접힌다 */
-export const FEATURED = ["ask", "usetaehwan-ui", "gak", "oneureodi", "rebar"];
+export const FEATURED = ["rebar", "ask", "usetaehwan-ui", "gak"];
 
 export function getProject(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);
