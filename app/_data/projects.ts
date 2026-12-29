@@ -349,19 +349,19 @@ export const PROJECTS: Project[] = [
     name: "Rebar · 뇌 연구소",
     year: "2026.12 – 현재",
     summary:
-      "맥미니에서 도는 Slack 봇 팀(뇌 연구소, brain-lab)에게 개인 프로젝트 일을 맡기고, 봇이 기다리는 승인과 진행 확인을 회사에서 폰으로 처리하는 PWA. Rebar 앱 ↔ team-card-board API ↔ 맥미니 봇들의 세 주체로 나눴고, 맥미니로 들어오는 연결은 하나도 없습니다.",
+      "홈서버에서 운영하는 Slack 기반 멀티 에이전트 팀(뇌 연구소, brain-lab)에게 개인 프로젝트 일을 맡기고, 봇이 기다리는 승인과 진행 확인을 회사에서 폰으로 처리하는 PWA. Rebar 앱 ↔ team-card-board API ↔ 홈서버 봇들의 세 주체로 나눴고, 홈서버로 들어오는 연결은 하나도 없습니다.",
     hook: "회사에 있는 동안 봇이 내 승인을 기다리며 멈추지 않도록, 승인 요청을 Slack 스레드 대신 폰의 승인 카드와 푸시로 받게 했습니다.",
     ai: "Claude Code(봇들이 저장소 작업·스스로 고치기를 맡음) · Claude API(봇 대화)",
     tags: ["Expo", "Next.js", "Claude Code"],
     cases: [
       {
-        title: "맥미니는 밖에서 열지 않는다",
+        title: "홈서버는 밖에서 열지 않는다",
         problem:
-          "봇들은 집의 맥미니에서 돌고, 폰은 회사 밖 네트워크에 있습니다. 폰에서 봇에게 말을 걸려면 어딘가에서 두 쪽이 만나야 했습니다.",
+          "봇들은 집의 홈서버에서 돌고, 폰은 회사 밖 네트워크에 있습니다. 폰에서 봇에게 말을 걸려면 어딘가에서 두 쪽이 만나야 했습니다.",
         diagnosis:
-          "맥미니에 포트를 열거나 터널·웹훅을 받으면 집 장비가 인터넷에 노출됩니다. GitHub 같은 자격 증명도 맥미니에만 두고 싶었습니다.",
+          "홈서버에 포트를 열거나 터널·웹훅을 받으면 집 장비가 인터넷에 노출됩니다. GitHub 같은 자격 증명도 홈서버에만 두고 싶었습니다.",
         solution:
-          "기존 team-card-board(Next.js · Postgres)에 Rebar용 API와 테이블을 더해 만나는 자리로 삼았습니다. 앱은 API에만 쓰고, 맥미니의 워커는 밖으로 나가는 DB 연결로 그 테이블을 폴링합니다. 워커 DB 역할은 새 테이블에만 권한을 줘 기존 보드 카드는 건드리지 못하게 했습니다.",
+          "기존 team-card-board(Next.js · Postgres)에 Rebar용 API와 테이블을 더해 만나는 자리로 삼았습니다. 앱은 API에만 쓰고, 홈서버의 워커는 밖으로 나가는 DB 연결로 그 테이블을 폴링합니다. 워커 DB 역할은 새 테이블에만 권한을 줘 기존 보드 카드는 건드리지 못하게 했습니다.",
       },
       {
         title: "두 기기에서 눌러도 머지는 한 번",
@@ -385,11 +385,11 @@ export const PROJECTS: Project[] = [
       role: "기획 · 풀스택 개발 (개인)",
       period: "2026.12 – 현재",
       overview:
-        "뇌 연구소(brain-lab)는 맥미니에서 도는 Slack 봇 팀입니다. 비서 봇이 전체를 챙기고, 채널마다 한 봇이 전담하거나 여러 봇이 한 팀으로 붙어 일합니다. 봇에게 맡긴 일은 승인이 필요할 때 멈추는데, 회사에 있는 동안에는 Slack 스레드 속 요청을 놓치기 쉬웠습니다. Rebar는 그 승인과 진행 확인을 폰에서 처리하려고 만든 Expo web PWA로, 홈 화면에 설치하고 웹 푸시를 받습니다. 구조는 Rebar 앱(Vercel 정적 배포) ↔ team-card-board API(Next.js · Postgres) ↔ 맥미니 brain-lab 봇들이고, Slack은 봇들의 작업실로 남깁니다. 비용 0원을 조건으로 새 DB나 유료 서비스 없이 만들었습니다.",
+        "뇌 연구소(brain-lab)는 홈서버에서 도는 Slack 봇 팀입니다. 비서 봇이 전체를 챙기고, 채널마다 한 봇이 전담하거나 여러 봇이 한 팀으로 붙어 일합니다. 봇에게 맡긴 일은 승인이 필요할 때 멈추는데, 회사에 있는 동안에는 Slack 스레드 속 요청을 놓치기 쉬웠습니다. Rebar는 그 승인과 진행 확인을 폰에서 처리하려고 만든 Expo web PWA로, 홈 화면에 설치하고 웹 푸시를 받습니다. 구조는 Rebar 앱(Vercel 정적 배포) ↔ team-card-board API(Next.js · Postgres) ↔ 홈서버 brain-lab 봇들이고, Slack은 봇들의 작업실로 남깁니다. 비용 0원을 조건으로 새 DB나 유료 서비스 없이 만들었습니다.",
       highlights: [
         {
-          title: "구조 — 앱 · 보드 API · 맥미니",
-          body: "Rebar 앱은 DB에 직접 붙지 않고 team-card-board의 Rebar 전용 API만 부릅니다. 테이블과 마이그레이션은 team-card-board가 소유하고, 맥미니 워커는 밖으로 나가는 DB 연결로 메시지·승인 테이블을 폴링해 답과 승인 요청을 넣습니다. 최근 15분 안에 앱 활동이 있으면 5초, 없으면 15분 간격으로 폴링해 무료 DB 한도를 아낍니다.",
+          title: "구조 — 앱 · 보드 API · 홈서버",
+          body: "Rebar 앱은 DB에 직접 붙지 않고 team-card-board의 Rebar 전용 API만 부릅니다. 테이블과 마이그레이션은 team-card-board가 소유하고, 홈서버 워커는 밖으로 나가는 DB 연결로 메시지·승인 테이블을 폴링해 답과 승인 요청을 넣습니다. 최근 15분 안에 앱 활동이 있으면 5초, 없으면 15분 간격으로 폴링해 무료 DB 한도를 아낍니다.",
         },
         {
           title: "팀 파이프라인",
@@ -415,8 +415,8 @@ export const PROJECTS: Project[] = [
             linkFromPrev: "앱은 보드 API만 부른다 — DB에 직접 붙지 않음",
           },
           {
-            name: "맥미니 brain-lab",
-            where: "집 맥미니 · Slack 봇 팀 · 워커",
+            name: "홈서버 brain-lab",
+            where: "홈서버 · Slack 봇 팀 · 워커",
             items: [
               "비서 봇",
               "채널별 전담 봇 · 팀 봇",
@@ -424,7 +424,7 @@ export const PROJECTS: Project[] = [
               "팀 파이프라인(Claude Code): 준비 → 고치기 → 검사 → PR → 리뷰",
               "재시작으로 끊기면 이어서",
             ],
-            linkFromPrev: "워커가 밖으로 나가는 DB 연결로 폴링 — 맥미니로 들어오는 연결 없음 (앱 활동 있으면 5초, 없으면 15분)",
+            linkFromPrev: "워커가 밖으로 나가는 DB 연결로 폴링 — 홈서버로 들어오는 연결 없음 (앱 활동 있으면 5초, 없으면 15분)",
           },
         ],
         flow: {
